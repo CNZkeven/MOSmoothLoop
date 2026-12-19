@@ -1,0 +1,19 @@
+--- a/ddraw.ini
++++ b/ddraw.ini
+@@ -193,10 +193,12 @@
+ [gamemd]
+ noactivateapp=true
+ tshack=true
+-maxfps=60
+-minfps=-1
+-maintas=false
+-boxing=false
++maxfps=-1
++minfps=0
++maintas=false
++boxing=false
++singlecpu=false
++renderer=direct3d9
+ 
+ [ra2md]
+ noactivateapp=true

@@ -1,0 +1,106 @@
+{
+  "label": "init_readonly",
+  "display": [
+    1920,
+    1080,
+    144,
+    32
+  ],
+  "speeds": {
+    "2": {
+      "state": {
+        "session_type": 0,
+        "net_mode": 2,
+        "frame_send_rate": 60,
+        "game_speed": 2,
+        "speed_control": 1,
+        "frame_delay_16ms": 2,
+        "net_delay_ms": 0,
+        "current_frame": 182,
+        "fps_last_960ms": 30,
+        "fps_avg": 25.571428571428573,
+        "paused_menu_62C": 0,
+        "focused": 1,
+        "active": 1,
+        "affinity": "0x1"
+      },
+      "scroll": {
+        "duration_s": 3.5,
+        "cap_fps": 142.9,
+        "sim_fps": 30.9,
+        "sim_frames": 108,
+        "screen_chg_fps": 25.7,
+        "changes": 90,
+        "p50_ms": 34.7,
+        "p95_ms": 69.6,
+        "max_ms": 139.3
+      },
+      "cursor": {
+        "duration_s": 3.0,
+        "cap_fps": 142.9,
+        "sim_fps": 31.0,
+        "sim_frames": 93,
+        "screen_chg_fps": 10.7,
+        "changes": 32,
+        "p50_ms": 90.4,
+        "p95_ms": 104.6,
+        "max_ms": 111.5
+      },
+      "esc_open_ms": null,
+      "menu_cursor": {
+        "duration_s": 2.5,
+        "cap_fps": 144.0,
+        "sim_fps": 0.0,
+        "sim_frames": 0,
+        "screen_chg_fps": 0.0,
+        "changes": 0,
+        "p50_ms": null,
+        "p95_ms": null,
+        "max_ms": null
+      },
+      "cpu_1core_pct": 31.2,
+      "cpu_4core_pct": 7.8,
+      "gpu_before": "5, 2",
+      "gpu_after": "4, 2"
+    }
+  },
+  "pid": 10932,
+  "window_rect": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "window_title": "Mental Omega",
+  "init_state": {
+    "session_type": 0,
+    "net_mode": 2,
+    "frame_send_rate": 60,
+    "game_speed": 2,
+    "speed_control": 1,
+    "frame_delay_16ms": 2,
+    "net_delay_ms": 0,
+    "current_frame": 68,
+    "fps_last_960ms": 30,
+    "fps_avg": 20.0,
+    "paused_menu_62C": 0,
+    "focused": 1,
+    "active": 1,
+    "affinity": "0x1"
+  },
+  "modules": [],
+  "log_lines": [
+    "Set Process Affinity: 255 (ff)",
+    "SetDisplayMode: 1920x1080x16",
+    "CompositeSurface (1752x1080) SYSTEM MEMORY ENABLE_3D",
+    "HiddenSurface (1920x1080) SYSTEM MEMORY",
+    "GameSpeed = 2",
+    "LOADING GAME [SROAD.sav]",
+    "Deleting HiddenSurface",
+    "Deleting CompositeSurface",
+    "CompositeSurface (1752x1080) SYSTEM MEMORY ENABLE_3D",
+    "HiddenSurface (1920x1080) SYSTEM MEMORY",
+    "LOADING GAME [Saved Games\\SROAD.sav] - Complete"
+  ],
+  "registry_install_path": "F:/mo3/Mental Omega/"
+}

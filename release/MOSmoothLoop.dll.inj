@@ -1,0 +1,6 @@
+; MOSmoothLoop — Single-player frame decoupling & smooth loop hooks for Mental Omega 3.3.6 (gamemd.exe 1.001 UC)
+; Strictly single-player (SessionType == 0 Campaign or 5 Skirmish); zero Ares/cncnet5 conflicts.
+55DE9A = Wait_MainLoop_Hook, 5
+55D854 = Wait_PauseLoop_Hook, 5
+55DCA3 = Skip_MainLoopScroll_Hook, 5
+623120 = ModalIdle_623120_Hook, 5

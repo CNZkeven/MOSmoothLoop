@@ -1,0 +1,22 @@
+# Build artifacts
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.idb
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Game logs & temporary files
+*.log
+*.bak
+*.sav
+RA2MO.ini
+spawn.ini
+
+# OS files
+Thumbs.db
+.DS_Store

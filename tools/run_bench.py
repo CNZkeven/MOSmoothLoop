@@ -222,7 +222,7 @@ def read_render_counters(hproc):
     # Optional: read our own Syringe DLL shared stats if mapped? Skip for now (use log/file if needed).
     return None
 
-def run_suite(speeds, label="baseline_clean", game_dir=r"F:\mo3\MO-perf-test", dur=4.0, allow_write_speed=True, test_menu=False, test_drag=False):
+def run_suite(speeds, label="baseline_clean", game_dir=r"F:\mo3\MO-perf-test", dur=4.0, allow_write_speed=True, test_menu=False, test_drag=False, min_frame=0):
     ensure_no_game()
     clear_old_logs(game_dir)
 
@@ -234,6 +234,15 @@ def run_suite(speeds, label="baseline_clean", game_dir=r"F:\mo3\MO-perf-test", d
     results = {"label": label, "display": probe.get_display_mode(), "speeds": {}}
     try:
         pid, hproc = wait_for_ingame(timeout=45.0, need_write=allow_write_speed)
+        if min_frame > 0 and allow_write_speed:
+            write_i32(hproc, probe.ADDR_GAME_SPEED, 0)
+            tw = time.perf_counter()
+            while time.perf_counter() - tw < 12.0:
+                cf = probe.read_i32(hproc, probe.ADDR_CURRENT_FRAME)
+                if cf is not None and cf >= min_frame:
+                    break
+                time.sleep(0.1)
+            write_i32(hproc, probe.ADDR_GAME_SPEED, speeds[0])
         time.sleep(1.5)
         hwnd, title, wrect = probe.find_game_window(pid)
         focus_game_window(hwnd)
@@ -370,8 +379,9 @@ if __name__ == "__main__":
     ap.add_argument("--no-write", action="store_true")
     ap.add_argument("--test-menu", action="store_true")
     ap.add_argument("--test-drag", action="store_true")
+    ap.add_argument("--min-frame", type=int, default=0)
     ap.add_argument("--game-dir", default=r"F:\mo3\MO-perf-test")
     args = ap.parse_args()
     speeds = [int(x) for x in args.speeds.split(",")]
     run_suite(speeds, label=args.label, game_dir=args.game_dir, dur=args.dur,
-              allow_write_speed=not args.no_write, test_menu=args.test_menu, test_drag=args.test_drag)
+              allow_write_speed=not args.no_write, test_menu=args.test_menu, test_drag=args.test_drag, min_frame=args.min_frame)
